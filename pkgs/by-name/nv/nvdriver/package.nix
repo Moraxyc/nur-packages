@@ -2,6 +2,8 @@
   lib,
   linuxPackages,
   kernel ? linuxPackages.kernel,
+  callPackage,
+  fetchurl,
   rustPlatform,
   python3,
   kmod,
@@ -16,8 +18,12 @@ let
     exec rustc --sysroot="$NV_RUST_SYSROOT" "$@"
   '';
   kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+
+  # The NVIDIA release whose userspace nvidia_rs talks to (its driver_version default).
+  referenceVersion = "580.178.04";
+  referenceSha256X86 = "sha256-WXWobuRb/8tib1GuM9EWmxCBhqLqR61lHnLxP6S21vk=";
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "${source.pname}-${kernel.version}";
   inherit (source) version src;
 
@@ -100,6 +106,31 @@ stdenv.mkDerivation {
 
   allowedReferences = [ ];
 
+  passthru = {
+    # Kernel modules come from this package; only the userspace and the GSP
+    # firmware of this build are used. With no openSha256, mkDriver requires
+    # nixpkgs.config.nvidia.acceptLicense and skips the firmware output by default.
+    driver =
+      (linuxPackages.nvidiaPackages.mkDriver {
+        version = referenceVersion;
+        sha256_64bit = referenceSha256X86;
+        sha256_aarch64 = "sha256-71nsXSSFDhLW91UOwffPhNtTqEzpxj6zulXvXtDE8Ek=";
+        useSettings = false;
+        usePersistenced = false;
+      }).override
+        { firmware = true; };
+
+    firmware = callPackage ./firmware.nix {
+      inherit (finalAttrs) src version;
+      inherit referenceVersion;
+      # The pre-GSP packs are cut from the x86_64 RM object on every host.
+      referenceInstaller = fetchurl {
+        url = "https://download.nvidia.com/XFree86/Linux-x86_64/${referenceVersion}/NVIDIA-Linux-x86_64-${referenceVersion}.run";
+        hash = referenceSha256X86;
+      };
+    };
+  };
+
   meta = {
     description = "Clean-room open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs";
     homepage = "https://github.com/QuixiAI/nvdriver";
@@ -114,4 +145,4 @@ stdenv.mkDerivation {
       "aarch64-linux"
     ];
   };
-}
+})
