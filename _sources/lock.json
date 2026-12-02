@@ -283,6 +283,19 @@
       },
       "fingerprint": "sha256-bU4Cas00NdZ/68xMSh48hQffXiMpIqeZ/DZLt5oWC1M="
     },
+    "crossdesk-server": {
+      "version": "1.1.43",
+      "rawVersion": "v1.1.43",
+      "date": "2026-12-02",
+      "src": {
+        "fetcher": "github",
+        "owner": "kunkundi",
+        "repo": "crossdesk-server",
+        "tag": "v1.1.43",
+        "hash": "sha256-ZX5UCXawN7SQ+pkFuE5GgZ2km5/hEbllMQQ0cEcNsAg="
+      },
+      "fingerprint": "sha256-lo9xzmauJSaOEBAj2trwtF0S7bdGbVwJXb4qrNjHESo="
+    },
     "dae": {
       "version": "2.1.3-unstable-2026-11-21",
       "rawVersion": "0d85246c7aec30ca02bf82fcae213587f162de5c",

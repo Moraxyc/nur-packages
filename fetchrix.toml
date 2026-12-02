@@ -156,6 +156,11 @@ strategy = "fod"
 attr = ".#crossdesk.fetchrix.withPins"
 select = "slint-cpp.cargoDeps.vendorStaging"
 
+[packages.crossdesk-server]
+version = { source = "github-release", repo = "kunkundi/crossdesk-server" }
+transform = ["strip-v"]
+fetch = { type = "github", repo = "kunkundi/crossdesk-server", tag = "{version}" }
+
 [packages.dae]
 version = { source = "git", url = "https://github.com/daeuniverse/dae.git", unstable = { stable = { source = "github-release", repo = "daeuniverse/dae" } } }
 transform = ["strip-v"]
