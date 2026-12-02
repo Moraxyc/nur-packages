@@ -75,19 +75,21 @@ in
         options = {
           pci_target = lib.mkOption {
             type = with lib.types; nullOr str;
-            default = "*";
+            default = null;
             example = "0000:b3:00.0";
             description = ''
               Explicit PCI BDF, comma-separated BDF list, or `"*"` for GPU
               ownership and bring-up (`""` disables device binding).
+              `null` keeps the module default `"*"`.
             '';
           };
 
           runtime_engines = lib.mkOption {
             type = with lib.types; nullOr bool;
-            default = true;
+            default = null;
             description = ''
               Keep GPU engines live across RM API and UVM sessions.
+              `null` keeps the module default `true`.
             '';
           };
         };

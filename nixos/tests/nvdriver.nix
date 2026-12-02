@@ -12,10 +12,7 @@ pkgs.testers.runNixOSTest {
     hardware.nvdriver = {
       enable = true;
       package = pkgs.nvdriver;
-      settings = {
-        pci_target = "*";
-        runtime_engines = true;
-      };
+      settings.runtime_engines = false;
     };
   };
 
@@ -29,7 +26,7 @@ pkgs.testers.runNixOSTest {
 
     machine.succeed("test -c /dev/nvidia-rsctl")
     assert machine.succeed("cat /sys/module/nvidia_rs/parameters/pci_target").strip() == "*"
-    assert machine.succeed("cat /sys/module/nvidia_rs/parameters/runtime_engines").strip() == "Y"
+    assert machine.succeed("cat /sys/module/nvidia_rs/parameters/runtime_engines").strip() == "N"
     assert "nouveau" in machine.succeed("cat /etc/modprobe.d/nixos.conf")
   '';
 
