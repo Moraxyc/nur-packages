@@ -8,6 +8,7 @@
   ./services/hardware/dell-idrac-fan-controller.nix
   ./services/misc/hentai-at-home.nix
   ./services/misc/mautrix-telegram.nix
+  ./services/networking/crossdesk-server.nix
   ./services/networking/ddns-go.nix
   ./services/networking/gost.nix
   ./services/networking/mosdns.nix
