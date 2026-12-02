@@ -2,6 +2,7 @@
   # keep-sorted start case=no numeric=yes
   ./hardware/nvdriver.nix
   ./programs/clash-nyanpasu.nix
+  ./programs/crossdesk.nix
   ./programs/deepseek-harness.nix
   ./security/ensure-pcr.nix
   ./services/hardware/dell-idrac-fan-controller.nix
