@@ -70,6 +70,7 @@ def load_geonames(stats):
             "name": f[1],
             "lat": f[4],
             "lng": f[5],
+            "section": f[7] == "PPLX",
             "country": f[8],
             "admin1": f[10],
             "admin2": f[11],
@@ -81,10 +82,15 @@ def load_geonames(stats):
             chosen[key] = record
             continue
         stats["geonames same-key duplicates"] += 1
-        rank = (record["population"], -int(record["geonameid"]))
-        if rank > (current["population"], -int(current["geonameid"])):
+        if rank(record) > rank(current):
             chosen[key] = record
     return chosen
+
+
+def rank(record):
+    # A section of a city (PPLX) loses to a real place of the same name even
+    # when GeoNames gives the section a larger population.
+    return (not record["section"], record["population"], -int(record["geonameid"]))
 
 
 def load_optd():
@@ -99,22 +105,24 @@ def attach_colos(cities, stats):
     city_rows, airports = load_optd()
     key_by_geonameid = {city["geonameid"]: key for key, city in cities.items()}
 
-    code_to_key = {}
+    # OPTD lists every city a code serves, e.g. CKG for Chongqing and Jiangbei.
+    code_to_keys = defaultdict(set)
     for row in city_rows:
         key = key_by_geonameid.get(row["geoname_id"])
         if key:
-            code_to_key.setdefault(row["iata_code"], key)
+            code_to_keys[row["iata_code"]].add(key)
 
     airport_city_codes = {c for a in airports for c in a["city_code_list"].split(",") if c}
-    stats["city codes matched"] = len(airport_city_codes & code_to_key.keys())
-    stats["city codes unmatched"] = len(airport_city_codes - code_to_key.keys())
+    stats["city codes matched"] = len(airport_city_codes & code_to_keys.keys())
+    stats["city codes unmatched"] = len(airport_city_codes - code_to_keys.keys())
 
     city_codes = defaultdict(set)
-    for code in airport_city_codes & code_to_key.keys():
-        city_codes[code_to_key[code]].add(code)
+    for code in airport_city_codes & code_to_keys.keys():
+        for key in code_to_keys[code]:
+            city_codes[key].add(code)
     city_airports = defaultdict(dict)
     for a in airports:
-        keys = {code_to_key[c] for c in a["city_code_list"].split(",") if c in code_to_key}
+        keys = {k for c in a["city_code_list"].split(",") for k in code_to_keys.get(c, ())}
         stats["airports matched" if keys else "airports unmatched"] += 1
         for key in keys:
             city_airports[key][a["iata_code"]] = float(a["page_rank"] or 0)
