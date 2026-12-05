@@ -93,6 +93,19 @@
       },
       "fingerprint": "sha256-u0VFI0su0LMZbAm1oXbugUs9wzhi3q6e3r1WUY7SWd0="
     },
+    "antigravity-cli": {
+      "version": "1.5.26",
+      "rawVersion": "1.5.26",
+      "src": {
+        "fetcher": "url",
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.26/manifest.json",
+        "hash": "sha256-DC3QMWcgohkJfAoQuMsG5hAPO0mrY1+VMkmVNBEX5D0="
+      },
+      "artifacts": {
+        "manifest.json": "antigravity-cli/manifest.json"
+      },
+      "fingerprint": "sha256-qWFUgISmjkFrlqhtzY5Qe/mu4uGcgzPYGAjhhpuC5W0="
+    },
     "arcmd": {
       "version": "0.6.1",
       "rawVersion": "v0.6.1",
