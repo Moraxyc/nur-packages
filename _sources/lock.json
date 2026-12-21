@@ -1572,22 +1572,22 @@
       "fingerprint": "sha256-lrVp1rLZrlyGtadATaXbJpjppZ1kTzZ/p1q1OCoP6Qk="
     },
     "tokenrouter": {
-      "version": "0.9.5",
-      "rawVersion": "0.9.5",
-      "date": "2026-12-16",
+      "version": "0.10.0",
+      "rawVersion": "0.10.0",
+      "date": "2026-12-20",
       "src": {
         "fetcher": "github",
         "owner": "TokenFlux",
         "repo": "TokenRouter",
-        "rev": "v0.9.5",
-        "hash": "sha256-BgBb0aHQV5Lc2DYHG+izi1YSXY6Myhd/GFinmoyH1LI="
+        "rev": "v0.10.0",
+        "hash": "sha256-VH5AIWTw4MewmTf69pWk2npc2z5cMk9O9EJR3u+MfQA="
       },
       "derived": {
         "pnpmDepsHash": {
           "hash": "sha256-XlQ6yzWsA2W/jjR/9z8JJ/stSD7j7bN87dbs07EjI8g="
         },
         "vendorHash": {
-          "hash": "sha256-4kGBt4NV7kwNHQgVGeTOJs5/H+qFWspLMOR0ehtlNRk="
+          "hash": "sha256-uSxaAq+qLYNbU9d2gLD35xKMVWVCwR+5R8sJSavIrMY="
         }
       },
       "fingerprint": "sha256-VCbxhAh7sPsYUf2S/3+kns/530gSkMQCmEjkF2yHnLE="
